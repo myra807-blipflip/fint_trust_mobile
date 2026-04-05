@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust | Messages</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="pin-nav">
+        <a href="index.html" class="logo">
+            <i data-lucide="shield-check"></i> FinTrust
+        </a>
+        
+        <div class="nav-links">
+            <!-- Dynamically populated by nav.js -->
+        </div>
+        
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search...">
+        </div>
+        
+        <div class="auth-nav">
+            <button id="theme-toggle" class="btn-icon">
+                <span id="theme-icon"><i data-lucide="moon"></i></span>
+            </button>
+            <a href="notifications.html" class="btn-icon">
+                <i data-lucide="bell"></i>
+                <span class="badge">3</span>
+            </a>
+            <a href="settings.html" class="btn-icon">
+                <i data-lucide="settings"></i>
+            </a>
+            <a href="profile.html" class="profile-circle">
+                <i data-lucide="user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content" style="height: calc(100vh - 100px); overflow: hidden; padding: 0;">
+        <div class="flex h-full w-full">
+            
+            <!-- Sidebar: Conversations -->
+            <div style="flex: 0.35; border-right: 1px solid var(--border); padding: 1.5rem; background-color: var(--bg-primary); overflow-y: auto;">
+                 <h2 class="text-xl font-bold mb-6">Messages</h2>
+                 <div class="search-container" style="margin: 0 0 1.5rem 0; width: 100%;">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search contacts..." style="padding: 0.6rem 0.6rem 0.6rem 2.8rem; border-radius: 0.75rem;">
+                 </div>
+
+                 <div class="flex flex-col gap-2">
+                    <div class="card active" style="padding: 1rem; border-color: var(--accent-gold); background-color: var(--bg-tertiary); border-radius: 1rem;">
+                        <div class="flex items-center gap-4">
+                            <div class="profile-circle" style="width: 44px; height: 44px; background-color: var(--accent-gold); color: white;">JD</div>
+                            <div style="flex: 1;">
+                                <h4 class="font-bold">Jane Doe</h4>
+                                <p class="text-xs text-muted">You: Thanks, I'll review it.</p>
+                            </div>
+                            <span class="text-xs text-muted">2m</span>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding: 1rem; cursor: pointer; border-radius: 1rem;">
+                        <div class="flex items-center gap-4">
+                            <div class="profile-circle" style="width: 44px; height: 44px; background-color: var(--bg-tertiary); color: var(--text-primary);">MK</div>
+                            <div style="flex: 1;">
+                                <h4 class="font-bold">Mark King</h4>
+                                <p class="text-xs text-muted">Ready for the Q1 filing?</p>
+                            </div>
+                            <span class="text-xs text-muted">1h</span>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div style="flex: 1; display: flex; flex-direction: column; background-color: var(--bg-secondary);">
+                
+                <!-- Chat Header -->
+                <div style="padding: 1rem 2rem; background-color: var(--bg-primary); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
+                    <div class="flex items-center gap-4">
+                        <div class="profile-circle" style="width: 44px; height: 44px; background-color: var(--accent-gold); color: white;">JD</div>
+                        <div>
+                            <h3 class="font-bold">Jane Doe</h3>
+                            <p class="text-xs text-success font-bold flex items-center gap-1"><span style="width: 6px; height: 6px; background-color: var(--success); border-radius: 50%;"></span> Online</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="btn-icon"><i data-lucide="phone"></i></button>
+                        <button class="btn-icon"><i data-lucide="video" style="width: 20px;"></i></button>
+                        <button class="btn-icon"><i data-lucide="more-vertical"></i></button>
+                    </div>
+                </div>
+
+                <!-- Chat History -->
+                <div id="chat-messages" style="flex: 1; padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem;">
+                    
+                    <div style="align-self: flex-start; max-width: 70%;">
+                        <div class="card" style="padding: 1rem; border-radius: 1rem 1rem 1rem 0; background-color: var(--bg-primary);">
+                             <p class="text-sm">Hello, I've just uploaded my Aadhaar and Salary Slip for this month. Could you please take a look?</p>
+                        </div>
+                        <span class="text-xs text-muted mt-1 block">9:41 AM</span>
+                    </div>
+
+                    <div style="align-self: flex-end; max-width: 70%;">
+                        <div class="card" style="padding: 1rem; border-radius: 1rem 1rem 0 1rem; background-color: var(--accent-primary); color: white; border: none;">
+                             <p class="text-sm">Hi Jane, I see them. The Salary Slip is perfect, but the Aadhaar scan is a bit blurry. Let me check if the AI scanner Flagged it.</p>
+                        </div>
+                        <span class="text-xs text-muted mt-1 block text-right">9:45 AM</span>
+                    </div>
+
+                    <div style="align-self: flex-start; max-width: 70%;">
+                        <div class="card" style="padding: 1rem; border-radius: 1rem 1rem 1rem 0; background-color: var(--bg-primary);">
+                             <p class="text-sm">Thanks, I'll try to re-upload it with the scanner tool.</p>
+                        </div>
+                        <span class="text-xs text-muted mt-1 block">10:02 AM</span>
+                    </div>
+
+                </div>
+
+                <!-- Chat Input -->
+                <div style="padding: 1.5rem; background-color: var(--bg-primary); border-top: 1px solid var(--border);">
+                    <div class="flex gap-4">
+                        <button class="btn-icon" style="background-color: var(--bg-tertiary);"><i data-lucide="plus"></i></button>
+                        <div style="flex: 1; position: relative;">
+                            <input type="text" class="input" placeholder="Type a message..." style="padding-right: 4rem; border-radius: 2rem;">
+                            <button class="btn-icon" style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); background-color: var(--accent-gold); color: white; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">
+                                <i data-lucide="send" style="width: 16px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="src/js/nav.js"></script>
+    <script>
+        // Auto scroll to bottom of chat
+        const chatMessages = document.getElementById('chat-messages');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    </script>
+</body>
+</html>

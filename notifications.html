@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust | Notifications</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="pin-nav">
+        <a href="index.html" class="logo">
+            <i data-lucide="shield-check"></i> FinTrust
+        </a>
+        
+        <div class="nav-links">
+            <!-- Dynamically populated by nav.js -->
+        </div>
+        
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search...">
+        </div>
+        
+        <div class="auth-nav">
+            <button id="theme-toggle" class="btn-icon">
+                <span id="theme-icon"><i data-lucide="moon"></i></span>
+            </button>
+            <a href="notifications.html" class="btn-icon active">
+                <i data-lucide="bell"></i>
+                <span class="badge" id="notif-badge">3</span>
+            </a>
+            <a href="settings.html" class="btn-icon">
+                <i data-lucide="settings"></i>
+            </a>
+            <a href="profile.html" class="profile-circle">
+                <i data-lucide="user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container" style="max-width: 800px;">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-black">Notifications</h1>
+                <button class="btn btn-secondary text-xs" onclick="clearNotifications()">Mark all as read</button>
+            </div>
+
+            <div class="flex flex-col gap-4" id="notifications-list">
+                <!-- Dynamically populated based on role -->
+            </div>
+        </div>
+    </main>
+
+    <script src="src/js/nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const role = localStorage.getItem('fintrust-role') || 'taxpayer';
+            const list = document.getElementById('notifications-list');
+            
+            let notifs = [];
+            if (role === 'ca') {
+                notifs = [
+                    { title: "New Document Uploaded", msg: "Jane Doe has uploaded a new Salary Slip for Mar 2024.", time: "2m ago", icon: "upload-cloud", color: "var(--accent-primary)" },
+                    { title: "Message from Mark King", msg: "\"I've re-scanned the Aadhaar as requested.\"", time: "1h ago", icon: "message-square", color: "var(--accent-gold)" },
+                    { title: "System Alert: Compliance", msg: "Q1 filings for 12 clients are due in 48 hours.", time: "5h ago", icon: "alert-triangle", color: "var(--danger)" }
+                ];
+            } else {
+                notifs = [
+                    { title: "Financial Suggestion AI", msg: "Based on your latest income, we've found a $3,400 tax saving strategy.", time: "10m ago", icon: "sparkles", color: "var(--accent-gold)" },
+                    { title: "Document Rejected", msg: "Aadhaar_Front.jpg failed AI scan. Please re-upload.", time: "2h ago", icon: "x-circle", color: "var(--danger)" },
+                    { title: "Review Complete", msg: "Michael V. verified your March Salary Slip successfully.", time: "1d ago", icon: "check-circle", color: "var(--success)" }
+                ];
+            }
+
+            list.innerHTML = notifs.map(n => `
+                <div class="card" style="padding: 1.5rem; border-radius: 1.5rem; display: flex; gap: 1.5rem; align-items: start;">
+                    <div style="padding: 0.75rem; background: ${n.color}; color: white; border-radius: 1rem; flex-shrink: 0;">
+                        <i data-lucide="${n.icon}" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="flex justify-between items-center mb-1">
+                            <h4 class="font-bold">${n.title}</h4>
+                            <span class="text-xs text-muted">${n.time}</span>
+                        </div>
+                        <p class="text-sm text-secondary">${n.msg}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            if (window.lucide) window.lucide.createIcons();
+        });
+
+        function clearNotifications() {
+            document.getElementById('notifications-list').innerHTML = '<div class="text-center py-20 text-muted">All clear! No new notifications.</div>';
+            document.getElementById('notif-badge').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust | Dashboard</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav class="pin-nav">
+        <a href="index.html" class="logo">
+            <i data-lucide="shield-check"></i> FinTrust
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-item">Home</a>
+            <a href="#" class="nav-item">Explore</a>
+            <a href="#" class="nav-item">Create</a>
+        </div>
+        
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search for investment ideas, tax tips, or market reports...">
+        </div>
+        
+        <div class="auth-nav">
+            <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                <span id="theme-icon"><i data-lucide="moon"></i></span>
+            </button>
+            <a href="notifications.html" class="btn-icon" title="Notifications">
+                <i data-lucide="bell"></i>
+                <span class="badge">3</span>
+            </a>
+            <a href="settings.html" class="btn-icon" title="Settings">
+                <i data-lucide="settings"></i>
+            </a>
+            <a href="profile.html" class="profile-circle">
+                <i data-lucide="user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="masonry">
+            
+            <!-- Item 1: Market Analysis -->
+            <div class="masonry-item">
+                <div class="card">
+                    <div class="card-overlay">
+                        <button class="btn btn-primary">Analyze Report</button>
+                    </div>
+                    <div class="card-content" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: white;">
+                        <h3 class="text-xl font-bold mb-4">Q1 Market Trends</h3>
+                        <div style="height: 150px; position: relative;">
+                            <canvas id="marketChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="text-sm text-secondary">A comprehensive analysis of current equity markets and interest rate projections.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="text-xs font-bold uppercase tracking-widest text-muted">Analysis</span>
+                        <div class="flex gap-2">
+                             <i data-lucide="heart" style="width: 14px; color: var(--text-muted);"></i>
+                             <i data-lucide="share-2" style="width: 14px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: Savings Tip -->
+            <div class="masonry-item">
+                <div class="card">
+                    <div class="card-overlay">
+                        <button class="btn btn-primary">Learn More</button>
+                    </div>
+                    <div class="card-content" style="background-color: var(--bg-tertiary); padding: 2rem;">
+                         <div style="color: var(--accent-gold); font-size: 2.5rem; margin-bottom: 1rem;">
+                            <i data-lucide="piggy-bank"></i>
+                         </div>
+                         <h3 class="text-xl font-bold">50-30-20 Rule</h3>
+                         <p class="text-sm mt-2 text-secondary">Manage your personal finance effortlessly by splitting your income logically.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="text-xs font-bold uppercase tracking-widest text-muted">Personal Finance</span>
+                        <div class="flex gap-2">
+                             <i data-lucide="heart" style="width: 14px; color: var(--text-muted);"></i>
+                             <i data-lucide="download" style="width: 14px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: Tax Planning -->
+            <div class="masonry-item">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=400" class="card-img" alt="Tax Planning">
+                    <div class="card-content">
+                         <h3 class="text-lg font-bold">Tax-Saving Checklist</h3>
+                         <p class="text-sm text-secondary mt-1">Don't miss out on these 8 deductions for the current financial year.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="text-xs font-bold uppercase tracking-widest text-muted">Taxation</span>
+                        <div class="flex gap-2">
+                             <i data-lucide="heart" style="width: 14px; color: var(--text-muted);"></i>
+                             <i data-lucide="bookmark" style="width: 14px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4: Portfolio Summary -->
+            <div class="masonry-item">
+                <div class="card">
+                    <div class="card-content" style="border-left: 6px solid var(--success);">
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-muted">Your Portfolio</h3>
+                        <div class="flex items-end gap-2 mt-2">
+                            <span class="text-3xl font-black">$24,590.00</span>
+                            <span class="text-success text-sm font-bold flex items-center"><i data-lucide="trending-up" style="width: 14px;"></i> +12%</span>
+                        </div>
+                        <div class="mt-4 flex gap-1">
+                            <div style="flex: 1; height: 8px; background-color: var(--accent-primary); border-radius: 4px;"></div>
+                            <div style="flex: 0.5; height: 8px; background-color: var(--accent-gold); border-radius: 4px;"></div>
+                            <div style="flex: 0.2; height: 8px; background-color: var(--accent-green); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5: AI Recommendations -->
+            <div class="masonry-item">
+                <div class="card ai-section">
+                    <div class="ai-badge" style="position: absolute; top: 1rem; right: 1rem;">FinAI</div>
+                    <div class="card-content">
+                        <h3 class="text-lg font-bold mb-4">Investment Insight</h3>
+                        <p class="text-sm italic leading-relaxed">"Based on your profile, we recommend diversifying into Green Energy Bonds which are currently exhibiting stable yields."</p>
+                        <button class="btn btn-secondary mt-4 w-full text-xs">Analyze Risks</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6: Cryptocurrency Update -->
+            <div class="masonry-item">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1621761191319-c6fb6200404a?auto=format&fit=crop&q=80&w=400" class="card-img" alt="Crypto">
+                    <div class="card-content">
+                         <h3 class="text-lg font-bold">Ethereum Strategy</h3>
+                         <p class="text-sm text-secondary mt-1">Understanding the impact of the latest protocols on your long-term storage.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="text-xs font-bold uppercase tracking-widest text-muted">Crypto</span>
+                        <div class="flex gap-2">
+                             <i data-lucide="heart" style="width: 14px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 7: Real Estate Trends -->
+            <div class="masonry-item">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div style="width: 50px; height: 50px; border-radius: 12px; background-color: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">
+                                <i data-lucide="home"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Real Estate Index</h3>
+                                <p class="text-xs text-muted">Monthly Update</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm py-2 border-b">
+                            <span>Residential</span>
+                            <span class="font-bold">+4.5%</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2 border-b">
+                            <span>Commercial</span>
+                            <span class="font-bold">-1.2%</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-2">
+                            <span>Industrial</span>
+                            <span class="font-bold">+2.1%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 8: Emergency Fund -->
+            <div class="masonry-item">
+                <div class="card">
+                    <div class="card-content" style="background: linear-gradient(to bottom right, var(--bg-primary), var(--bg-tertiary));">
+                        <h3 class="text-lg font-bold">Emergency Fund Progress</h3>
+                        <p class="text-xs text-muted mt-1">Target: $10,000</p>
+                        <div class="mt-4" style="height: 12px; background-color: var(--border); border-radius: 6px; overflow: hidden;">
+                            <div class="animate-loading-bar" style="height: 100%; background-color: var(--accent-gold); width: 65%;"></div>
+                        </div>
+                        <p class="text-xs font-bold text-right mt-2">$6,500 Saved</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 9: Expert Advice -->
+            <div class="masonry-item">
+                <div class="card">
+                     <div class="card-content" style="border-top: 4px solid var(--accent-primary);">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="profile-circle" style="width: 32px; height: 32px; background-color: var(--accent-gold); color: white;">JD</div>
+                            <span class="text-sm font-bold">Jane Doe <span class="font-normal text-muted" style="font-size: 0.75rem;">• CFA Expert</span></span>
+                        </div>
+                        <p class="text-sm font-semibold">"Diversification is more than just owning many stocks; it's about correlation."</p>
+                        <div class="mt-4 flex gap-4">
+                            <button class="btn btn-secondary py-1 px-3 text-xs">Read Thread</button>
+                        </div>
+                     </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="src/js/nav.js"></script>
+    <script>
+        // Dashboard Specific Charts
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('marketChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Equity Growth',
+                            data: [120, 150, 130, 200, 250, 310],
+                            borderColor: 'white',
+                            backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointRadius: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { display: false },
+                            y: { display: false }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

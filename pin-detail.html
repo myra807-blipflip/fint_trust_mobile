@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust | Pin Detail</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav class="pin-nav">
+        <a href="index.html" class="logo">
+            <i data-lucide="shield-check"></i> FinTrust
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-item">Home</a>
+            <a href="explore.html" class="nav-item">Explore</a>
+            <a href="create.html" class="nav-item">Create</a>
+        </div>
+        
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search...">
+        </div>
+        
+        <div class="auth-nav">
+            <button id="theme-toggle" class="btn-icon">
+                <span id="theme-icon"><i data-lucide="moon"></i></span>
+            </button>
+            <a href="notifications.html" class="btn-icon">
+                <i data-lucide="bell"></i>
+                <span class="badge">3</span>
+            </a>
+            <a href="settings.html" class="btn-icon">
+                <i data-lucide="settings"></i>
+            </a>
+            <a href="profile.html" class="profile-circle">
+                <i data-lucide="user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container" style="max-width: 1000px;">
+            <button class="btn btn-secondary mb-8" onclick="window.history.back()">
+                <i data-lucide="chevron-left" class="mr-2"></i> Back
+            </button>
+
+            <div class="card" style="display: flex; flex-direction: row; gap: 0; padding: 0; overflow: hidden; border-radius: 2.5rem; min-height: 600px;">
+                
+                <!-- Left Side: Large Visual -->
+                <div style="flex: 1.2; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); display: flex; flex-direction: column; padding: 3rem; color: white;">
+                    <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                         <canvas id="detailChart" style="max-height: 350px;"></canvas>
+                    </div>
+                    <div class="mt-8">
+                        <div class="flex items-center gap-4 mb-4">
+                             <div style="width: 44px; height: 44px; border-radius: 50%; background-color: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
+                                <i data-lucide="bar-chart-2"></i>
+                             </div>
+                             <div>
+                                <h3 class="font-bold">Real-time Analysis</h3>
+                                <p class="text-sm opacity-80">Updated 5 minutes ago</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Content -->
+                <div style="flex: 1; padding: 3rem; display: flex; flex-direction: column; background-color: var(--bg-primary);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex gap-4">
+                            <button class="btn-icon" style="background-color: var(--bg-tertiary);"><i data-lucide="heart"></i></button>
+                            <button class="btn-icon" style="background-color: var(--bg-tertiary);"><i data-lucide="share-2"></i></button>
+                        </div>
+                        <button class="btn btn-primary px-8">Save Pin</button>
+                    </div>
+
+                    <h1 class="text-3xl font-black mb-4">Q1 Equity & Growth Trends</h1>
+                    <p class="text-secondary leading-relaxed mb-8">
+                        An in-depth look at the performance of top-tier growth stocks and their correlation with interest rate shifting. Our AI models predict a steady upward trajectory for renewable energy assets over the next six months.
+                    </p>
+
+                    <div class="settings-group mb-8">
+                         <h3 class="text-xs font-bold uppercase tracking-widest text-muted mb-4">Sector Performance</h3>
+                         <div class="flex justify-between py-2 border-b" style="border-color: var(--border);">
+                             <span class="font-bold">Technology</span>
+                             <span class="text-success font-bold">+18.4%</span>
+                         </div>
+                         <div class="flex justify-between py-2 border-b" style="border-color: var(--border);">
+                             <span class="font-bold">Healthcare</span>
+                             <span class="text-success font-bold">+4.2%</span>
+                         </div>
+                         <div class="flex justify-between py-2">
+                             <span class="font-bold">Energy</span>
+                             <span class="text-danger font-bold">-2.1%</span>
+                         </div>
+                    </div>
+
+                    <div style="margin-top: auto;">
+                        <div class="flex items-center gap-3 py-4 border-t" style="border-color: var(--border);">
+                            <div class="profile-circle" style="width: 44px; height: 44px; background-color: var(--accent-gold); color: white;">JD</div>
+                            <div style="flex: 1;">
+                                <h4 class="font-bold">Jane Doe</h4>
+                                <p class="text-xs text-muted">Senior Professional Advisor</p>
+                            </div>
+                            <button class="btn btn-secondary py-1 text-xs">Follow</button>
+                        </div>
+
+                        <div class="mt-4 flex gap-2">
+                            <input type="text" class="input" placeholder="Add a comment..." style="border-radius: 2rem;">
+                            <button class="btn-icon" style="background-color: var(--accent-gold); color: white;"><i data-lucide="send"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-16">
+                 <h2 class="text-2xl font-black mb-8">Related Ideas</h2>
+                 <div class="masonry">
+                     <!-- Related items -->
+                     <div class="masonry-item">
+                         <div class="card">
+                             <img src="https://images.unsplash.com/photo-1579532566591-933b490407a5?auto=format&fit=crop&q=80&w=400" class="card-img" alt="Finance">
+                             <div class="card-content">
+                                 <h4 class="font-bold">Sustainable Portfolios</h4>
+                             </div>
+                         </div>
+                     </div>
+                     <div class="masonry-item">
+                         <div class="card">
+                             <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=400" class="card-img" alt="Finance">
+                             <div class="card-content">
+                                 <h4 class="font-bold">Tax Optimization</h4>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="src/js/nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('detailChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Equity', 'Bonds', 'Real Estate', 'Crypto', 'Cash'],
+                        datasets: [{
+                            label: 'Asset Performance',
+                            data: [85, 45, 60, 25, 15],
+                            backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                            borderRadius: 12,
+                            barThickness: 30
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: 'white', font: { weight: 'bold' } } },
+                            y: { grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: 'white' } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

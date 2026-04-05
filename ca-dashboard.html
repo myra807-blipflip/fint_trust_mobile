@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FinTrust | CA Portfolio</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="fade-in">
+
+    <header class="top-nav">
+        <div class="logo">
+            <i data-lucide="shield-check"></i> FinTrust <span class="badge badge-warning text-xs ml-2">CA PRO</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="notifications.html" class="text-secondary"><i data-lucide="bell" style="width: 24px;"></i></a>
+            <a href="profile.html" class="text-secondary"><i data-lucide="user-circle" style="width: 24px;"></i></a>
+        </div>
+    </header>
+
+    <main class="container mb-32">
+        <div class="mb-8">
+            <h1 class="text-2xl font-black">Professional Portfolio</h1>
+            <p class="text-secondary text-sm">Managing your client filings & messages.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="input-group mb-6">
+            <div class="flex items-center gap-2 bg-secondary p-3 rounded-xl border border-border">
+                <i data-lucide="search" class="text-muted" style="width: 18px;"></i>
+                <input type="text" class="input p-0 border-none bg-transparent" placeholder="Search clients by name...">
+            </div>
+        </div>
+
+        <!-- Portfolio Stats -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="stat-card">
+                <p class="text-xs text-muted font-bold uppercase mb-1">Active Clients</p>
+                <h4 class="text-2xl font-black">24</h4>
+            </div>
+            <div class="stat-card">
+                <p class="text-xs text-muted font-bold uppercase mb-1">Pending Docs</p>
+                <h4 class="text-2xl font-black text-danger">8</h4>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h3 class="font-bold">Managed Clients</h3>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            
+            <!-- Client 1 -->
+            <a href="ca-client-detail.html" class="doc-folder" style="text-decoration: none; color: inherit;">
+                <div class="flex items-center gap-4">
+                    <div style="background-color: #f1f5f9; padding: 0.75rem; border-radius: 0.75rem; color: var(--text-secondary);">
+                        <i data-lucide="user" style="width: 24px;"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">Jane Doe</h4>
+                        <p class="text-xs text-muted">12/16 Documents Uploaded</p>
+                    </div>
+                </div>
+                <div class="doc-status text-danger">
+                    <span class="badge badge-danger">Needs Review</span>
+                </div>
+            </a>
+
+            <!-- Client 2 -->
+            <a href="ca-client-detail.html" class="doc-folder" style="text-decoration: none; color: inherit;">
+                <div class="flex items-center gap-4">
+                    <div style="background-color: #f1f5f9; padding: 0.75rem; border-radius: 0.75rem; color: var(--text-secondary);">
+                        <i data-lucide="user" style="width: 24px;"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">John Smith</h4>
+                        <p class="text-xs text-muted">16/16 Documents Uploaded</p>
+                    </div>
+                </div>
+                <div class="doc-status text-success">
+                    <span class="badge badge-success">Completed</span>
+                </div>
+            </a>
+
+            <!-- Client 3 -->
+            <a href="ca-client-detail.html" class="doc-folder" style="text-decoration: none; color: inherit;">
+                <div class="flex items-center gap-4">
+                    <div style="background-color: #f1f5f9; padding: 0.75rem; border-radius: 0.75rem; color: var(--text-secondary);">
+                        <i data-lucide="user" style="width: 24px;"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">Rahul Kumar</h4>
+                        <p class="text-xs text-muted">4/16 Documents Uploaded</p>
+                    </div>
+                </div>
+                <div class="doc-status text-warning">
+                    <span class="badge badge-warning">Awaiting Uploads</span>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a href="ca-dashboard.html" class="bottom-nav-item active">
+            <i data-lucide="layout-dashboard" style="width: 24px;"></i>
+            Home
+        </a>
+        <a href="ca-dashboard.html" class="bottom-nav-item">
+            <i data-lucide="users" style="width: 24px;"></i>
+            Clients
+        </a>
+        <a href="ca-messaging.html" class="bottom-nav-item">
+            <i data-lucide="message-square" style="width: 24px;"></i>
+            Inbox
+        </a>
+        <a href="ca-dashboard.html" class="bottom-nav-item">
+            <i data-lucide="award" style="width: 24px;"></i>
+            PRO Access
+        </a>
+    </nav>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust | Explore</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="pin-nav">
+        <a href="index.html" class="logo">
+            <i data-lucide="shield-check"></i> FinTrust
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-item">Home</a>
+            <a href="explore.html" class="nav-item active">Explore</a>
+            <a href="#" class="nav-item">Create</a>
+        </div>
+        
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search for ideas...">
+        </div>
+        
+        <div class="auth-nav">
+            <button id="theme-toggle" class="btn-icon">
+                <span id="theme-icon"><i data-lucide="moon"></i></span>
+            </button>
+            <a href="notifications.html" class="btn-icon">
+                <i data-lucide="bell"></i>
+                <span class="badge">3</span>
+            </a>
+            <a href="settings.html" class="btn-icon">
+                <i data-lucide="settings"></i>
+            </a>
+            <a href="profile.html" class="profile-circle">
+                <i data-lucide="user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 class="text-3xl font-black mb-8">Explore Finance Ideas</h1>
+            
+            <div class="flex gap-4 mb-12 overflow-x-auto pb-4" style="scrollbar-width: none;">
+                <button class="btn btn-primary" style="border-radius: 2rem;">Trending</button>
+                <button class="btn btn-secondary" style="border-radius: 2rem;">Stocks</button>
+                <button class="btn btn-secondary" style="border-radius: 2rem;">Real Estate</button>
+                <button class="btn btn-secondary" style="border-radius: 2rem;">Tax Strategies</button>
+                <button class="btn btn-secondary" style="border-radius: 2rem;">Crypto</button>
+                <button class="btn btn-secondary" style="border-radius: 2rem;">Savings</button>
+                <button class="btn btn-secondary" style="border-radius: 2rem;">Portfolio</button>
+            </div>
+
+            <div class="masonry">
+                <!-- Trending item 1 -->
+                <div class="masonry-item">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1611974717535-7c446340279c?auto=format&fit=crop&q=80&w=400" class="card-img" alt="Stock Market">
+                        <div class="card-content">
+                            <h3 class="font-bold">Top 10 Growth Stocks</h3>
+                            <p class="text-xs text-secondary mt-1">Predictions for the upcoming quarter based on expert analysis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending item 2 -->
+                <div class="masonry-item">
+                    <div class="card" style="background-color: var(--accent-gold); color: white;">
+                        <div class="card-content">
+                            <h3 class="text-xl font-bold">Gold as a Hedge?</h3>
+                            <p class="text-sm mt-2">Why investors are flocking back to precious metals in 2025.</p>
+                        </div>
+                        <div class="card-footer" style="background: rgba(0,0,0,0.1); border-top: none;">
+                            <span class="text-xs font-bold uppercase tracking-widest">Expert Opinion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending item 3 -->
+                <div class="masonry-item">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=400" class="card-img" alt="Real Estate">
+                        <div class="card-content">
+                            <h3 class="font-bold">Commercial vs Residential</h3>
+                            <p class="text-xs text-secondary mt-1">Which real estate investment suits your risk profile?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More items can be added here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="src/js/nav.js"></script>
+</body>
+</html>

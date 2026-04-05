@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust | Profile</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="pin-nav">
+        <a href="index.html" class="logo">
+            <i data-lucide="shield-check"></i> FinTrust
+        </a>
+        
+        <div class="nav-links">
+            <!-- Dynamically populated by nav.js -->
+        </div>
+        
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search...">
+        </div>
+        
+        <div class="auth-nav">
+            <button id="theme-toggle" class="btn-icon">
+                <span id="theme-icon"><i data-lucide="moon"></i></span>
+            </button>
+            <a href="notifications.html" class="btn-icon">
+                <i data-lucide="bell"></i>
+                <span class="badge">3</span>
+            </a>
+            <a href="settings.html" class="btn-icon">
+                <i data-lucide="settings"></i>
+            </a>
+            <a href="profile.html" class="profile-circle active">
+                <i data-lucide="user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container" style="max-width: 900px;">
+            
+            <div class="card" style="padding: 3rem; text-align: center; border-radius: 2.5rem; background-color: var(--bg-tertiary);">
+                <div class="profile-circle" id="profile-avatar" style="width: 120px; height: 120px; margin: 0 auto 1.5rem; font-size: 3rem; background-color: var(--accent-gold); color: white;">JD</div>
+                <h1 class="text-3xl font-black" id="profile-name">Jane Doe</h1>
+                <p class="text-secondary" id="profile-tagline">Senior Financial Professional</p>
+                
+                <div class="flex justify-center gap-8 mt-8 py-6 border-y" style="border-color: var(--border);">
+                    <div class="text-center">
+                        <span class="block text-xl font-bold" id="stat-1-val">1.2k</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-muted" id="stat-1-label">Followers</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-xl font-bold" id="stat-2-val">842</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-muted" id="stat-2-label">Following</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex justify-center gap-4">
+                    <button class="btn btn-primary px-8">Edit Profile</button>
+                    <button class="btn btn-secondary">Share Portfolio</button>
+                </div>
+            </div>
+
+            <div id="role-specific-content" class="fade-in">
+                <!-- Dynamically populated -->
+            </div>
+
+        </div>
+    </main>
+
+    <script src="src/js/nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const role = localStorage.getItem('fintrust-role') || 'taxpayer';
+            const nameEl = document.getElementById('profile-name');
+            const tagEl = document.getElementById('profile-tagline');
+            const avatarEl = document.getElementById('profile-avatar');
+            const container = document.getElementById('role-specific-content');
+
+            if (role === 'ca') {
+                nameEl.innerText = "Michael Vancort";
+                tagEl.innerText = "Chartered Accountant | Licensed Auditor";
+                avatarEl.style.backgroundColor = "var(--accent-secondary)";
+                avatarEl.innerText = "MV";
+                document.getElementById('stat-1-val').innerText = "145";
+                document.getElementById('stat-1-label').innerText = "Clients";
+                document.getElementById('stat-2-val').innerText = "98%";
+                document.getElementById('stat-2-label').innerText = "Approval Rate";
+
+                container.innerHTML = `
+                    <div class="mt-12">
+                        <h2 class="text-xl font-bold mb-6">Client List</h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="client-detail.html" class="card" style="padding:1.5rem; text-decoration:none; color:inherit;">
+                                <div class="flex items-center gap-4">
+                                     <div class="profile-circle" style="width: 44px; height: 44px; background-color: var(--accent-gold); color: white;">JD</div>
+                                     <div style="flex:1;">
+                                         <h4 class="font-bold">Jane Doe</h4>
+                                         <p class="text-xs text-muted">Aadhaar Verified • March Returns Pending</p>
+                                     </div>
+                                     <i data-lucide="chevron-right" class="text-muted"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="mt-12">
+                        <h2 class="text-xl font-bold mb-6">Personal details</h2>
+                        <div class="card" style="padding: 2rem; border-radius: 2rem;">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="input-group">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-muted mb-2 block">Full Name</label>
+                                    <input type="text" class="input" value="Jane Doe" disabled>
+                                </div>
+                                <div class="input-group">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-muted mb-2 block">Age</label>
+                                    <input type="text" class="input" value="28" disabled>
+                                </div>
+                                <div class="input-group">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-muted mb-2 block">Salary (Yearly)</label>
+                                    <input type="text" class="input" value="$85,000" disabled>
+                                </div>
+                                <div class="input-group">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-muted mb-2 block">Aadhaar Number</label>
+                                    <input type="text" class="input" value="XXXX-XXXX-4459" disabled>
+                                </div>
+                                <div class="input-group">
+                                    <label class="text-xs font-bold uppercase tracking-widest text-muted mb-2 block">Email Address</label>
+                                    <input type="text" class="input" value="jane.doe@fintrust.com" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold">Uploaded Documents</h2>
+                            <button class="btn btn-secondary text-xs" onclick="window.location.href='upload.html'">Manage Files</button>
+                        </div>
+                        <div class="masonry">
+                             <!-- Pinterest style docs -->
+                             <div class="masonry-item">
+                                 <div class="card" style="padding: 1.5rem; border-radius: 1.5rem; background: linear-gradient(to top right, var(--bg-tertiary), var(--bg-primary));">
+                                     <h4 class="font-bold mb-2">Salary_Slip_March.pdf</h4>
+                                     <span class="badge" style="position:static; background-color: var(--success);">Verified</span>
+                                 </div>
+                             </div>
+                             <div class="masonry-item">
+                                 <div class="card" style="padding: 1.5rem; border-radius: 1.5rem; background: linear-gradient(to top right, var(--bg-tertiary), var(--bg-primary));">
+                                     <h4 class="font-bold mb-2">Aadhaar_Front.jpg</h4>
+                                     <span class="badge" style="position:static; background-color: var(--danger);">Rejected</span>
+                                 </div>
+                             </div>
+                        </div>
+                    </div>
+                `;
+            }
+            if (window.lucide) window.lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

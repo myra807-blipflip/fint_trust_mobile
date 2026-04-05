@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FinTrust | Choose Role</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="flex items-center justify-center p-4">
+    
+    <div class="container fade-in" style="padding: 0;">
+        <div class="text-center mb-12">
+            <div class="logo justify-center mb-6" style="font-size: 1.5rem;">
+                <i data-lucide="shield-check"></i> FinTrust
+            </div>
+            <h1 class="text-2xl font-black">Choose Your Role</h1>
+            <p class="text-secondary text-sm">Select to access your workspace.</p>
+        </div>
+
+        <div class="flex flex-col gap-6">
+            
+            <!-- Taxpayer Card -->
+            <a href="taxpayer-dashboard.html" class="card flex-col items-center text-center gap-4" style="text-decoration: none;">
+                <div style="background-color: #f0fdf4; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-emerald);">
+                    <i data-lucide="user" style="width: 32px; height: 32px;"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold">Individual Taxpayer</h2>
+                    <p class="text-sm text-secondary mt-1">Manage documents, calculate tax, and get AI insights.</p>
+                </div>
+                <div class="btn btn-primary mt-4">Continue as Taxpayer</div>
+            </a>
+
+            <!-- CA Card -->
+            <a href="ca-dashboard.html" class="card flex-col items-center text-center gap-4" style="text-decoration: none;">
+                <div style="background-color: #eff6ff; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-primary);">
+                    <i data-lucide="briefcase" style="width: 32px; height: 32px;"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold">Chartered Accountant</h2>
+                    <p class="text-sm text-secondary mt-1">Manage clients, verify documents, and message taxpayers.</p>
+                </div>
+                <div class="btn btn-secondary mt-4">Continue as Professional</div>
+            </a>
+
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="index.html" class="text-sm font-bold text-muted" style="text-decoration: none;">← Back to Login</a>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

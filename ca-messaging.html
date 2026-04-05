@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FinTrust | Secure Messaging</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="fade-in">
+
+    <header class="top-nav">
+        <button onclick="window.history.back()" class="text-secondary" style="background: none; border: none;"><i data-lucide="chevron-left" style="width: 24px;"></i></button>
+        <div class="flex items-center gap-2">
+            <h1 id="clientName" class="text-lg font-black">Jane Doe</h1>
+            <span class="badge badge-success" style="padding: 2px 6px; font-size: 0.6rem;">Online</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="text-secondary" style="background: none; border: none;"><i data-lucide="phone" style="width: 20px;"></i></button>
+            <button class="text-secondary" style="background: none; border: none;"><i data-lucide="more-vertical" style="width: 20px;"></i></button>
+        </div>
+    </header>
+
+    <main class="container mb-32">
+        <div id="messages" class="message-container pt-4">
+            
+            <div class="message-bubble received">
+                Hello, I've uploaded my Aadhaar and salary slips. Can you check them?
+                <div class="text-xs mt-1 opacity-60">10:42 AM</div>
+            </div>
+
+            <div class="message-bubble sent">
+                Hi Jane, I'm reviewing them now. Your Aadhaar scan is a bit blurred. Could you please re-upload with high clarity?
+                <div class="text-xs mt-1 opacity-60">11:05 AM</div>
+            </div>
+
+            <div class="message-bubble received">
+                Okay, I'll use the AI scanner tool this time. Is there anything else?
+                <div class="text-xs mt-1 opacity-60">11:06 AM</div>
+            </div>
+
+            <div class="message-bubble sent">
+                Yes, your PAN card is also required for the current filing.
+                <div class="text-xs mt-1 opacity-60">11:10 AM</div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Messaging Bar -->
+    <div style="position: fixed; bottom: 0; left: 0; right: 0; padding: 1rem; background-color: white; border-top: 1px solid var(--border); padding-bottom: calc(1rem + env(safe-area-inset-bottom));">
+        <form class="flex items-center gap-3">
+            <button type="button" class="btn btn-secondary" style="width: auto; padding: 0.75rem; border-radius: 50%;"><i data-lucide="plus" style="width: 24px;"></i></button>
+            <input type="text" class="input" placeholder="Type a secure message..." style="flex: 1;">
+            <button type="submit" class="btn btn-primary" style="width: auto; padding: 0.75rem; border-radius: 50%; background-color: var(--accent-primary);"><i data-lucide="send" style="width: 24px;"></i></button>
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Simple script to handle client name from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('client');
+        if (name) {
+            document.getElementById('clientName').textContent = name;
+        }
+    </script>
+</body>
+</html>

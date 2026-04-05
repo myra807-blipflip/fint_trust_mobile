@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrust | Create</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="pin-nav">
+        <a href="index.html" class="logo">
+            <i data-lucide="shield-check"></i> FinTrust
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-item">Home</a>
+            <a href="explore.html" class="nav-item">Explore</a>
+            <a href="create.html" class="nav-item active">Create</a>
+        </div>
+        
+        <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search...">
+        </div>
+        
+        <div class="auth-nav">
+            <button id="theme-toggle" class="btn-icon">
+                <span id="theme-icon"><i data-lucide="moon"></i></span>
+            </button>
+            <a href="notifications.html" class="btn-icon">
+                <i data-lucide="bell"></i>
+                <span class="badge">3</span>
+            </a>
+            <a href="settings.html" class="btn-icon">
+                <i data-lucide="settings"></i>
+            </a>
+            <a href="profile.html" class="profile-circle">
+                <i data-lucide="user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container" style="max-width: 900px;">
+            <div class="flex flex-col-mobile gap-8 items-start">
+                
+                <!-- Left: Asset Upload/Preview -->
+                <div class="card" style="flex: 1; min-height: 450px; background-color: var(--bg-tertiary); border: 2px dashed var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; border-radius: 2rem; width: 100%;">
+                    <div style="background-color: var(--bg-primary); padding: 2rem; border-radius: 50%; color: var(--text-muted); margin-bottom: 2rem;">
+                         <i data-lucide="upload-cloud" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h3 class="font-bold">Upload a Financial Report or Asset</h3>
+                    <p class="text-sm text-muted mt-2 text-center">Drag and drop or click to choose a file from your computer.<br>(PDF, XLSX, JPG, PNG)</p>
+                    <button class="btn btn-secondary mt-8">Select File</button>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="card" style="flex: 1.5; padding: 2rem; border-radius: 2rem; width: 100%;">
+                     <h2 class="text-2xl font-black mb-8">Pin a Finance Strategy</h2>
+                     
+                     <form class="flex flex-col gap-6">
+                         <div class="input-group">
+                             <label class="text-xs font-bold uppercase tracking-widest mb-2 block" style="color: var(--text-muted);">Title</label>
+                             <input type="text" class="input" placeholder="Add a title for your strategy...">
+                         </div>
+                         
+                         <div class="input-group">
+                             <label class="text-xs font-bold uppercase tracking-widest mb-2 block" style="color: var(--text-muted);">Description</label>
+                             <textarea class="input" style="height: 120px; resize: none;" placeholder="Explain what this insight represents..."></textarea>
+                         </div>
+                         
+                         <div class="input-group">
+                             <label class="text-xs font-bold uppercase tracking-widest mb-2 block" style="color: var(--text-muted);">Strategy Category</label>
+                             <select class="input">
+                                 <option>Tax Strategy</option>
+                                 <option>Equity Investment</option>
+                                 <option>Real Estate Hedge</option>
+                                 <option>Savings & Reserve</option>
+                             </select>
+                         </div>
+                         
+                         <div class="input-group">
+                             <label class="text-xs font-bold uppercase tracking-widest mb-2 block" style="color: var(--text-muted);">Destination Link</label>
+                             <input type="url" class="input" placeholder="https://example.com/report">
+                         </div>
+                         
+                         <button type="submit" class="btn btn-primary mt-4 py-4 w-full" onclick="event.preventDefault(); alert('Strategy analysis initialized. Your pin will be live shortly.'); window.location.href='dashboard.html'">
+                             Create Pin
+                         </button>
+                     </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="src/js/nav.js"></script>
+</body>
+</html>
